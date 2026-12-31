@@ -358,7 +358,9 @@ print(result.tangent.primal)  # f'(x) via i₁  — same value!</code></pre>
 
                     <p>This is $K+1$ components instead of $2^K$, a massive saving. Multiplication
                         becomes polynomial convolution truncated at degree $K$, costing $O(K^2)$
-                        per primitive evaluation. In practice, most common primitives ($\exp$, $\sin$,
+                        per primitive evaluation, against $3^K$ for a product of two nested dual
+                        numbers (one multiplication for every pair of disjoint subsets of
+                        $\{1, \ldots, K\}$). In practice, most common primitives ($\exp$, $\sin$,
                         $\tan$, etc.) have the nice property that higher-order derivatives can
                         be expressed in terms of lower-order ones. For instance, $\tan'(x) = 1 + \tan^2(x)$,
                         so the jet can be propagated cheaply from the primals within your set of primitives.
@@ -367,8 +369,8 @@ print(result.tangent.primal)  # f'(x) via i₁  — same value!</code></pre>
 
                     <p>To summarise: nested dual numbers build higher-order differentiation
                         from the first-order algebra alone, with no new rules, just nesting. Conceptually
-                        the cleanest, but $2^K$ scaling. Truncated
-                        polynomials collapse the redundancy to $K+1$ scaling, at the cost of
+                        the cleanest, but $2^K$ components and $3^K$ multiplications per product. Truncated
+                        polynomials collapse the redundancy to $K+1$ components and $O(K^2)$ per product, at the cost of
                         dedicated higher-order rules per primitive.</p>
 
                     <h2>The connection to rooted trees</h2>
